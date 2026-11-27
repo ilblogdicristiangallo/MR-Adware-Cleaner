@@ -1,0 +1,96 @@
+# NORME SULLA PRIVACY / PRIVACY POLICY
+**Applicazione:** MR Adware Cleaner  
+**Package Name:** com.mrcleaner.mr_cleaner  
+**Data di entrata in vigore:** 24 Febbraio 2025  
+
+---
+
+## [ITALIANO] INFORMATIVA SULLA PRIVACY
+
+### 1. Introduzione e Architettura 100% On-Device
+**MR Adware Cleaner** (`com.mrcleaner.mr_cleaner`) è un'applicazione di sicurezza per Android progettata per rilevare adware, intercettare popup malevoli in tempo reale e analizzare i rischi delle applicazioni installate. 
+La nostra architettura si basa su un principio assoluto: **100% On-Device (Elaborazione Esclusivamente Locale)**.
+* **Zero Server Esterni:** L'applicazione non trasmette alcun dato a server proprietari o di terze parti.
+* **Zero Telemetria e Analisi:** Non utilizziamo SDK di tracciamento, profilazione o analisi pubblicitaria.
+* **Nessuna vendita o condivisione:** Nessun dato dell'utente lascia mai il dispositivo fisico.
+
+---
+
+### 2. Funzionalità dell'App e Trattamento Locale dei Dati
+
+#### A. Real-Time Adware Shield e Sonda Tattile (1-Pixel Touch Probe)
+* **Come funziona:** Utilizza una macchina a stati euristica combinata con una sonda tattile invisibile da 1 pixel (`SYSTEM_ALERT_WINDOW`) per distinguere le aperture di app avviate volontariamente dall'utente dai popup forzati in background da adware.
+* **Privacy:** La sonda registra esclusivamente il timestamp (l'istante temporale) del tocco per autorizzare la navigazione legittima (`pkg == primaryApp`). Non registra mai cosa viene toccato, né intercetta gesti, password o contenuti. Quando rileva un'intrusione non autorizzata, invia il comando locale `GLOBAL_ACTION_BACK` per chiudere l'annuncio e mostra il nome del pacchetto responsabile.
+
+#### B. Dichiarazione sull'API AccessibilityService (Servizio di Accessibilità)
+MR Adware Cleaner utilizza l'API `AccessibilityService` di Android esclusivamente per funzioni di difesa attiva e prevenzione:
+1. **Intercettazione Popup (Adware Shield):** Monitora gli eventi di cambio stato della finestra (`TYPE_WINDOW_STATE_CHANGED`) per individuare e chiudere istantaneamente gli overlay pubblicitari non autorizzati.
+2. **APK Install Guard:** Intercetta le schermate dell'installatore di pacchetti per avvisare l'utente prima del sideload di file APK potenzialmente pericolosi.
+3. **Unknown Sources Guard:** Avvisa l'utente quando una schermata di impostazioni tenta di abilitare l'installazione da fonti sconosciute/non attendibili.
+* **Garanzia Tecnica (`canRetrieveWindowContent = false`):** Nel file di configurazione del servizio, la lettura del contenuto della finestra è **strettamente disabilitata**. L'app è tecnicamente impossibilitata a leggere testi sullo schermo, tasti premuti (keystrokes), messaggi personali, dati bancari, credenziali o foto.
+
+#### C. Device Rescue Center (Pronto Soccorso)
+La suite diagnostica analizza localmente le autorizzazioni di sistema per rilevare abusi da parte di app di terze parti:
+* **Amministratori del Dispositivo Attivi:** Rileva app con privilegi elevati che impediscono la normale disinstallazione.
+* **Abuso di Accessibilità e Notifiche:** Individua app di terze parti che detengono permessi di accessibilità o lettura notifiche.
+* **Sovrapposizione Schermo (`SYSTEM_ALERT_WINDOW`):** Elenca le app utente autorizzate a disegnare sopra altre app.
+* **Predefiniti Dirottati (Hijacked Defaults):** Identifica launcher e browser predefiniti sospetti installati fuori dagli store ufficiali.
+* **Rimozione in Blocco (One-Click Batch Removal):** Avvia la coda di disinstallazione tramite il sistema nativo Android (`REQUEST_DELETE_PACKAGES`), richiedendo sempre la conferma dell'utente.
+
+#### D. Application Risk Scanner (AppRisk Engine) e Permesso `QUERY_ALL_PACKAGES`
+L'applicazione richiede il permesso `QUERY_ALL_PACKAGES` per consentire al motore **AppRisk Engine** di eseguire audit di sicurezza su tutte le app installate:
+* **Analisi Firme Ad-SDK:** Rileva l'integrazione con reti pubblicitarie aggressive (es. AdMob, Unity, AppLovin, Pangle, Mintegral, IronSource, Vungle, ecc.).
+* **Cloni Ingannevoli (Deceptive Clones):** Identifica pacchetti contraffatti che imitano utilità di sistema o app popolari.
+* **App Nascoste (Hidden Apps):** Individua pacchetti che omettono deliberatamente l'intento di avvio (`CATEGORY_LAUNCHER`) per rendersi invisibili nel cassetto delle app.
+* **Rilevamento Sideload:** Verifica i flag della fonte di installazione per segnalare APK non provenienti dallo store ufficiale.
+* *Nota sulla privacy:* L'elenco delle app installate viene analizzato esclusivamente nella memoria RAM del dispositivo e non viene mai trasmesso all'esterno.
+
+#### E. PIN di Protezione Azioni (Action Protection PIN)
+* L'utente può impostare un PIN di sicurezza per proteggere le impostazioni, le esenzioni e le azioni di disinstallazione.
+* Il PIN viene sottoposto a hashing crittografico tramite algoritmo **SHA-256** e salvato esclusivamente nella memoria locale protetta dell'app (Sandbox). Non può essere recuperato né letto in chiaro da nessuno.
+
+---
+
+### 3. Conservazione ed Eliminazione dei Dati
+Tutti i registri di intercettazione, le esenzioni e l'hash SHA-256 del PIN sono archiviati localmente sul dispositivo. L'utente può cancellare tutti i dati in qualsiasi momento svuotando i dati dell'app dalle Impostazioni di Android o disinstallando **MR Adware Cleaner**.
+
+### 4. Conformità GDPR e Diritti dell'Utente
+Non raccogliendo né trasferendo alcun dato personale su server esterni, tutti i dati rimangono sotto l'esclusivo controllo fisico dell'utente sul proprio smartphone. L'utente può revocare i permessi di Accessibilità o Sovrapposizione in qualsiasi momento dalle Impostazioni di sistema Android.
+
+### 5. Contatti
+Per domande o chiarimenti relativi alla presente Informativa sulla Privacy:
+* **Email:** ilblogdicristiangallo@gmail.com
+---
+---
+
+## [ENGLISH] PRIVACY POLICY (For Google Play Reviewers & International Users)
+
+### 1. Overview & 100% On-Device Architecture
+**MR Adware Cleaner** (`com.mrcleaner.mr_cleaner`) is an Android security utility built to detect adware, intercept rogue popups in real time, and audit application risks.
+Our privacy model is strictly **100% On-Device**:
+* **Zero External Servers:** The app does not transmit any data to external servers or cloud endpoints.
+* **Zero Telemetry & Analytics:** No third-party tracking, analytics, or advertising SDKs are integrated.
+* **Zero Data Sharing:** User data never leaves the physical device.
+
+### 2. Core Features & Permission Disclosures
+
+#### A. AccessibilityService API Disclosure
+MR Adware Cleaner uses the Android `AccessibilityService` API strictly for on-device security protection:
+1. **Real-Time Adware Shield:** Monitors window state transitions (`TYPE_WINDOW_STATE_CHANGED`) combined with a 1-pixel non-intrusive Touch Probe (`SYSTEM_ALERT_WINDOW`) to detect and immediately dismiss (`GLOBAL_ACTION_BACK`) unauthorized background popups and rogue ad overlays.
+2. **APK Install Guard & Unknown Sources Guard:** Detects package installer screens and settings screens attempting to sideload untrusted APKs or enable unknown installation sources, alerting the user in real time.
+* **Strict Privacy Safeguard (`canRetrieveWindowContent = false`):** Window content retrieval is strictly disabled in the service configuration. The app **NEVER** reads screen text, keystrokes, personal messages, banking credentials, or photos.
+
+#### B. Package Visibility (`QUERY_ALL_PACKAGES`) Disclosure
+Required by the **AppRisk Engine** and **Device Rescue Center (Pronto Soccorso)** to perform local heuristic scans of installed packages:
+* Detecting **Hidden Apps** omitting `CATEGORY_LAUNCHER`.
+* Auditing **Ad-SDK Signatures** (AdMob, Unity, AppLovin, Pangle, Mintegral, IronSource, Vungle, etc.), **Deceptive Clones**, and **Sideloaded APKs**.
+* Enumerating apps holding **Device Administrator**, **Accessibility/Notification Listener**, or **System Overlay (`SYSTEM_ALERT_WINDOW`)** privileges, as well as **Hijacked Default Launchers/Browsers**.
+* Assisting the user with sequential uninstallation via native system intents (`REQUEST_DELETE_PACKAGES`).
+* *Privacy Guarantee:* Package lists are evaluated purely in local device memory and never transmitted off-device.
+
+#### C. Action Protection PIN
+* Security PINs created by the user to lock settings and exemptions are hashed locally using **SHA-256** encryption and stored strictly within the app's private on-device preferences.
+
+### 3. Contact Information
+For any privacy-related inquiries, please contact:
+* **Email:** ilblogdicristiangallo@gmail.com
